@@ -1,4 +1,9 @@
 function journeyChapterArt(target, originals){const candidates=[...originals].sort((a,b)=>Number(Boolean(b.dataset.originalIllustration)===false)-Number(Boolean(a.dataset.originalIllustration)===false));const urls=[...new Set(candidates.flatMap(img=>[img.getAttribute('src'),img.dataset.originalIllustration]).filter(Boolean))];let index=0;target.addEventListener('error',()=>{if(index<urls.length)target.src=urls[index++];else target.hidden=true});if(urls.length)target.src=urls[index++];else target.hidden=true;}
+/* Defer offscreen narrative artwork without changing image sources or resolution. */
+document.addEventListener('DOMContentLoaded',()=>{
+const images=[...document.querySelectorAll('figure img')];
+for(const [i,img] of images.entries()){img.decoding='async';if(i>0&&!img.hasAttribute('loading'))img.loading='lazy';}
+});
 /* Prefer same-site illustration assets; preserve original URL as fallback. */
 document.addEventListener('DOMContentLoaded',()=>{
 for(const img of document.querySelectorAll('img[src]')){
