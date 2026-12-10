@@ -1,3 +1,12 @@
+/* Prefer same-site illustration assets; preserve original URL as fallback. */
+document.addEventListener('DOMContentLoaded',()=>{
+for(const img of document.querySelectorAll('img[src]')){
+const original=img.getAttribute('src');let url;try{url=new URL(original,location.href)}catch{continue}
+if(url.hostname!=='liem-family-testimony.surge.sh'||!url.pathname.startsWith('/img/'))continue;
+const local=new URL('img/'+url.pathname.split('/').pop(),location.href).href;
+img.addEventListener('error',()=>{if(img.src!==url.href)img.src=url.href},{once:true});img.src=local;
+}
+});
 /* Normalize legacy chapter anchors while preserving old deep links. */
 function normalizeJourneyChapters(){
 for(const section of document.querySelectorAll('section[id]')){
