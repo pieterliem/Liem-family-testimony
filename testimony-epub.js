@@ -50,3 +50,19 @@ if(i>0){const nav=document.createElement('nav');nav.className='journey-next jour
 const dialog=document.createElement('dialog');dialog.className='journey-lightbox journey-ui';const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');const full=document.createElement('img');dialog.append(close,full);document.body.append(dialog);close.onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.querySelectorAll('figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');const show=()=>{full.src=img.currentSrc||img.src;full.alt=img.alt;dialog.showModal()};img.addEventListener('click',show);img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
 });
+
+document.addEventListener('DOMContentLoaded',()=>{
+const bar=document.querySelector('.journey-tools');if(!bar)return;
+const langs=[['en','English'],['id','Bahasa Indonesia'],['fr','Français'],['es','Español'],['nl','Nederlands'],['ru','Русский'],['kk','Қазақша'],['yue','廣東話'],['ml','മലയാളം'],['th','ไทย'],['ko','한국어'],['vi','Tiếng Việt'],['ar','العربية'],['ur','اردو']];
+const select=document.createElement('select');select.setAttribute('aria-label','Language');const current=location.pathname.split('/').pop().replace('.html','');for(const [code,label] of langs){const opt=new Option(label,code);opt.selected=code===current;select.add(opt)}select.onchange=()=>{location.href=select.value+'.html'+(/^#ch\d+$/.test(location.hash)?location.hash:'')};bar.append(select);
+const css=document.createElement('style');css.textContent=`
+@media screen{
+.journey-tools select{max-width:150px;background:#26362f;color:#fff4de;border:1px solid #a9874e;padding:6px;border-radius:4px;font:inherit}.journey-scripture{border-inline-start:3px solid #a9874e;background:#b69a651a;padding:20px 24px;margin:30px 0;font-size:1.12em;font-style:italic;line-height:1.65}.journey-dark .journey-scripture{background:#b69a6525}.journey-card span{color:#fff4de}.journey-card{min-width:0}.journey-lightbox{width:max-content}.journey-lightbox img{width:auto}.journey-contents li::marker{color:#a9874e}body>nav:not(.journey-tools):not(.journey-footer){justify-content:center}
+@media(max-width:600px){body{padding-inline:16px!important;overflow-wrap:anywhere}.journey-tools{gap:6px;font-size:12px;margin-inline:-16px}.journey-tools select{max-width:120px}.journey-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.journey-card img{height:105px}.journey-card span{padding:10px;font-size:.8em}.journey-contents ol{grid-template-columns:1fr}.journey-next{font-size:.78em}h1{padding:45px 12px 24px}.journey-scripture{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+}
+`;document.head.append(css);
+document.querySelectorAll('blockquote').forEach(p=>{if(!p.closest('nav,details,.journey-ui'))p.classList.add('journey-scripture')});
+if(current==='en'){document.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();if(/^[“"‘].+[”"’]\s*\((?:Psalm|Romans|Jeremiah|Matthew|John|Isaiah|Proverbs|Philippians|Hebrews|Luke|Mark|Acts|Genesis|Exodus|James|[12] Corinthians)\s+\d+:\d+[^)]*\)$/i.test(t))p.classList.add('journey-scripture');if(/^As Romans 8:28 says:$/.test(t)&&p.nextElementSibling?.tagName==='P')p.nextElementSibling.classList.add('journey-scripture')})}
+const key='journey-preferences';try{const pref=JSON.parse(localStorage.getItem(key)||'{}');document.body.classList.toggle('journey-dark',!!pref.dark);document.body.classList.toggle('journey-large',!!pref.large)}catch{}bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem(key,JSON.stringify({dark:document.body.classList.contains('journey-dark'),large:document.body.classList.contains('journey-large')}))}catch{}}));
+});
