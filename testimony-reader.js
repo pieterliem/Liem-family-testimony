@@ -301,6 +301,9 @@ function init() {
   }, { passive: true });
   addEventListener('pagehide', save);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-else init();
+// testimony-epub.js builds the top bar on DOMContentLoaded, so wait for that too.
+let started = false;
+const once = () => { if (started) return; started = true; init(); };
+if (document.readyState === 'complete') setTimeout(once, 0);
+else { document.addEventListener('DOMContentLoaded', () => setTimeout(once, 0)); addEventListener('load', once); }
 })();
