@@ -63,7 +63,7 @@ function css() {
 .journey-contents-fold>summary{cursor:pointer;font-weight:bold}
 @media(max-width:700px){
 html{scroll-padding-top:76px!important}h2[id]{scroll-margin-block-start:76px!important}
-.journey-tools{margin-inline:calc(-1 * clamp(12px,4vw,22px))!important;font-size:14px!important}
+.journey-tools{max-width:none!important;font-size:14px!important}
 .journey-tools .journey-bar-start select{flex:1 1 auto;max-width:170px}
 .journey-menu{max-height:calc(100dvh - 62px)}
 .journey-phone-cards ol{display:none}
@@ -131,6 +131,14 @@ function buildMenu() {
   if (h1 && h1.nextSibling && h1.nextSibling.nodeType === 3 && !h1.nextSibling.textContent.trim()) h1.nextSibling.remove();
 
   bar.replaceChildren(start, end, menu);
+    // On phones, stretch the bar to both screen edges whatever padding the page uses.
+    const fit = () => {
+      const cs = getComputedStyle(bar.parentElement);
+      const l = phone() ? -parseFloat(cs.paddingLeft) : '', r = phone() ? -parseFloat(cs.paddingRight) : '';
+      bar.style.setProperty('margin-left', l === '' ? '' : l + 'px', 'important');
+      bar.style.setProperty('margin-right', r === '' ? '' : r + 'px', 'important');
+    };
+    fit(); addEventListener('resize', fit);
 
   const open = (focusTarget) => {
     menu.hidden = false; toggle.setAttribute('aria-expanded', 'true');
