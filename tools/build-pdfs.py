@@ -21,6 +21,7 @@ def extract(lang):
     items=[]
     for e in root.find_all(['h2','h3','h4','p','figure','blockquote','ul','ol','table','hr']):
         if any(a.name in SKIP_ANC for a in e.parents): continue
+        if any('journey-ui' in (a.get('class') or []) for a in e.parents): continue  # story map and chapter summaries stay web-only
         if e.name=='p' and not e.get_text(strip=True): continue
         if e.name=='p' and e.find('a',href='#contents') and len(e.get_text(strip=True))<40: continue
         items.append(e)
@@ -103,6 +104,7 @@ figcaption {{ font-size:8.5pt; line-height:1.4; color:#6d5a3a; margin-top:2mm }}
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
     for f in sorted(glob.glob(os.path.join(SITE,'img','*'))):
+        if not os.path.isfile(f): continue  # img/share/ holds the link-preview pictures
         base=os.path.splitext(os.path.basename(f))[0]
         subprocess.run(['convert',f,'-resize','860x860>','-strip','-sampling-factor','4:2:0','-quality','70',os.path.join(IMG,base+'.jpg')],check=True)
     for l in sys.argv[1:] or LANGS:
