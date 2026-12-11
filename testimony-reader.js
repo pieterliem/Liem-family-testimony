@@ -49,6 +49,10 @@ function css() {
 .journey-menu .journey-menu-quick>[aria-pressed="true"]{background:#a9874e;color:#1d2622!important}
 .journey-menu .journey-search,.journey-menu .journey-audio,.journey-menu .journey-bible,.journey-menu .journey-art{margin:0!important}
 .journey-menu .journey-menu-downloads{display:flex;flex-wrap:wrap;gap:8px}
+.journey-top-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px 0 6px}
+.journey-top-actions .pdf-download,.journey-top-actions .journey-listen-button{margin:0!important;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:8px 16px!important;border-radius:8px!important;font:15px/1.2 system-ui,sans-serif!important;text-decoration:none!important;cursor:pointer;color:#fff!important;background:#79562b!important;border:1px solid #79562b!important}
+.journey-top-actions .journey-listen-button{background:#26362f!important;border-color:#a9874e!important;color:#fff4de!important}
+.journey-top-listen .journey-audio{margin:8px 0 14px}
 .journey-menu .journey-menu-downloads .pdf-download{margin:0;text-decoration:none;color:#fff!important;background:#79562b!important;border:1px solid #79562b!important;font:15px system-ui,sans-serif}
 .journey-resume-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:#26362f;color:#fff4de;border:1px solid #a9874e;border-radius:10px;box-shadow:0 10px 30px #0007;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:15px/1.4 system-ui,sans-serif}
 .journey-resume-toast p{margin:0;flex:1 1 220px;line-height:1.4!important;font-size:15px!important}
@@ -115,7 +119,8 @@ function buildMenu() {
   const search = document.querySelector('.journey-search');
   section(t.search, search);
   const audio = document.querySelector('.journey-audio');
-  if (audio) { audio.id = audio.id || 'journey-listen'; section(t.listen, audio); }
+  const menuListen = el('div', 'journey-menu-listen');
+  if (audio) { audio.id = audio.id || 'journey-listen'; section(t.listen, menuListen); }
   const bible = document.querySelector('.journey-bible');
   if (bible) menu.append(el('div', 'journey-menu-gap'), bible);
   const art = document.querySelector('.journey-art');
@@ -123,9 +128,35 @@ function buildMenu() {
   const dls = [...document.querySelectorAll('.pdf-download')];
   if (dls.length) {
     const box = el('div', 'journey-menu-downloads');
-    dls.forEach(d => box.append(d));
+    dls.forEach(d => box.append(d.cloneNode(true)));
     section(t.downloads, box);
   }
+  // Keep Listen, PDF and EPUB plainly visible just under the title, as before.
+  const h1el = document.querySelector('h1');
+  const quickRow = el('div', 'journey-top-actions journey-ui');
+  const topListen = el('div', 'journey-top-listen');
+  topListen.hidden = true;
+  if (audio) {
+    const lb = el('button', 'journey-listen-button');
+    lb.type = 'button'; lb.setAttribute('aria-expanded', 'false'); lb.setAttribute('aria-controls', audio.id);
+    lb.innerHTML = '<span aria-hidden="true">▶</span> ';
+    lb.append(document.createTextNode(t.listen));
+    lb.addEventListener('click', () => {
+      const showing = !topListen.hidden;
+      if (showing && !(window.speechSynthesis && speechSynthesis.speaking)) { topListen.hidden = true; lb.setAttribute('aria-expanded', 'false'); return; }
+      topListen.append(audio); topListen.hidden = false; lb.setAttribute('aria-expanded', 'true');
+      if (!(window.speechSynthesis && speechSynthesis.speaking)) {
+        const sel = audio.querySelector('select'); const playBtn = audio.querySelector('button');
+        const here = currentPlace();
+        if (sel && here && [...sel.options].some(o => o.value === here.ch)) sel.value = here.ch;
+        if (playBtn) playBtn.click();
+      }
+    });
+    quickRow.append(lb);
+  }
+  dls.forEach(d => quickRow.append(d));
+  if (h1el && quickRow.childNodes.length) { h1el.after(quickRow); quickRow.after(topListen); }
+  if (audio) topListen.append(audio);
   // Remove stray whitespace text left between the old download buttons.
   const h1 = document.querySelector('h1');
   if (h1 && h1.nextSibling && h1.nextSibling.nodeType === 3 && !h1.nextSibling.textContent.trim()) h1.nextSibling.remove();
@@ -141,6 +172,7 @@ function buildMenu() {
     fit(); addEventListener('resize', fit);
 
   const open = (focusTarget) => {
+    if (audio) menuListen.append(audio);
     menu.hidden = false; toggle.setAttribute('aria-expanded', 'true');
     toggle.querySelector('span[aria-hidden]').textContent = '✕';
     toggle.lastChild.textContent = t.close; toggle.title = t.close;
@@ -149,6 +181,7 @@ function buildMenu() {
   const close = () => {
     if (menu.hidden) return;
     menu.hidden = true; toggle.setAttribute('aria-expanded', 'false');
+    if (audio) topListen.append(audio);
     toggle.querySelector('span[aria-hidden]').textContent = '☰';
     toggle.lastChild.textContent = t.menu; toggle.title = t.menu;
   };
