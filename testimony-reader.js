@@ -49,7 +49,7 @@ function css() {
 .journey-menu .journey-menu-quick>[aria-pressed="true"]{background:#a9874e;color:#1d2622!important}
 .journey-menu .journey-search,.journey-menu .journey-audio,.journey-menu .journey-bible,.journey-menu .journey-art{margin:0!important}
 .journey-menu .journey-menu-downloads{display:flex;flex-wrap:wrap;gap:8px}
-.journey-menu .journey-menu-downloads .pdf-download{margin:0;text-decoration:none;color:#fff!important;font:15px system-ui,sans-serif}
+.journey-menu .journey-menu-downloads .pdf-download{margin:0;text-decoration:none;color:#fff!important;background:#79562b!important;border:1px solid #79562b!important;font:15px system-ui,sans-serif}
 .journey-resume-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;width:min(560px,calc(100vw - 24px));box-sizing:border-box;background:#26362f;color:#fff4de;border:1px solid #a9874e;border-radius:10px;box-shadow:0 10px 30px #0007;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:15px/1.4 system-ui,sans-serif}
 .journey-resume-toast p{margin:0;flex:1 1 220px;line-height:1.4!important;font-size:15px!important}
 .journey-resume-toast p span{display:block;color:#e4c48c;font-size:.92em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
