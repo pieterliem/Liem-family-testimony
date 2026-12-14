@@ -11,7 +11,7 @@ from weasyprint import HTML
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(SITE,'pdf')
 IMG=tempfile.mkdtemp(prefix='testimony-pdf-img-')
-LANGS='en id fr es nl ru kk yue ml th ko vi ar ur'.split()
+LANGS='en id fr es nl ru kk yue zh ml th ko vi ar ur'.split()
 SKIP_ANC={'nav','details','footer','figure','blockquote','ul','ol','p','button','script','style','li','table'}
 def extract(lang):
     s=BeautifulSoup(open(os.path.join(SITE,f'{lang}.html'),encoding='utf-8'),'lxml')
@@ -29,9 +29,9 @@ def extract(lang):
 FONTS={
  'ar':'"Noto Naskh Arabic","Noto Serif",serif','ur':'"Noto Nastaliq Urdu","Noto Naskh Arabic","Noto Serif",serif',
  'ml':'"Noto Serif Malayalam","Noto Serif",serif','th':'"Noto Serif Thai","Noto Serif",serif',
- 'ko':'"Noto Serif CJK KR","Noto Serif",serif','yue':'"Noto Serif CJK HK","Noto Serif CJK TC","Noto Serif",serif',
+ 'ko':'"Noto Serif CJK KR","Noto Serif",serif','yue':'"Noto Serif CJK HK","Noto Serif CJK TC","Noto Serif",serif','zh':'"Noto Serif CJK SC","Noto Serif",serif',
 }
-LH={'ur':2.2,'th':1.8,'ml':1.8,'ar':1.9,'ko':1.8,'yue':1.8}
+LH={'ur':2.2,'th':1.8,'ml':1.8,'ar':1.9,'ko':1.8,'yue':1.8,'zh':1.8}
 COVER='Testimony_CH11_Lonnie_Jeremiah_29_11_Beach_APPROVED'
 def img(src):
     base=os.path.splitext(os.path.basename(src))[0]
@@ -79,7 +79,7 @@ html {{ font-family:{font}; font-size:10.5pt; line-height:{lh}; color:#29251f; }
 .cover {{ page:cover; height:210mm; position:relative; background:#1d2622; color:#fff4de; text-align:center; }}
 .cover img {{ width:148mm; height:118mm; object-fit:cover; display:block }}
 .cover h1 {{ string-set:booktitle content(); font-size:24pt; line-height:1.35; margin:12mm 12mm 5mm; color:#f1d9a6 }}
-.cover .epi {{ margin:0 16mm; font-size:10pt; font-style:{'normal' if lang in ('ar','ur','yue','ko','th','ml') else 'italic'}; line-height:{max(lh,1.5)} }}
+.cover .epi {{ margin:0 16mm; font-size:10pt; font-style:{'normal' if lang in ('ar','ur','yue','zh','ko','th','ml') else 'italic'}; line-height:{max(lh,1.5)} }}
 .cover .by {{ margin-top:7mm; font-size:11pt; letter-spacing:.06em; color:#d5af69 }}
 .toc {{ page:front; break-before:page }}
 .toc h2 {{ font-size:16pt; margin:0 0 6mm; color:#4a3a1f }}
@@ -89,7 +89,7 @@ html {{ font-family:{font}; font-size:10.5pt; line-height:{lh}; color:#29251f; }
 .toc a::after {{ content:leader('. ') target-counter(attr(href), page); color:#7a6237 }}
 section.chapter {{ break-before:page }}
 h2 {{ font-size:16pt; line-height:1.35; color:#4a3a1f; margin:4mm 0 7mm; padding-bottom:3mm; border-bottom:1px solid #c9ad79 }}
-p {{ margin:0 0 3mm; text-align:{'justify' if lang in ('en','id','fr','es','nl','ru','kk','vi','yue') else 'start'}{'; word-break:keep-all' if lang=='ko' else ''}; hyphens:auto; orphans:2; widows:2 }}
+p {{ margin:0 0 3mm; text-align:{'justify' if lang in ('en','id','fr','es','nl','ru','kk','vi','yue','zh') else 'start'}{'; word-break:keep-all' if lang=='ko' else ''}; hyphens:auto; orphans:2; widows:2 }}
 blockquote {{ margin:3mm 6mm; font-style:italic }}
 figure {{ margin:5mm 0; break-inside:avoid; text-align:center }}
 figure img {{ max-width:100%; max-height:120mm; border-radius:2mm }}

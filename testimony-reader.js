@@ -6,7 +6,7 @@
 /* Public address for the "share how this touched you" link. Empty = hidden. */
 const WRITE_BACK_EMAIL = '';
 
-const LANGS = ['en','id','fr','es','nl','ru','kk','yue','ml','th','ko','vi','ar','ur'];
+const LANGS = ['en','id','fr','es','nl','ru','kk','yue','zh','ml','th','ko','vi','ar','ur'];
 const page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
 if (!LANGS.includes(page)) return;
 
@@ -19,6 +19,7 @@ nl:{menu:'Menu',close:'Menu sluiten',search:'Zoeken',listen:'Luisteren',download
 ru:{menu:'Меню',close:'Закрыть меню',search:'Поиск',listen:'Слушать',downloads:'Скачать',reading:'Чтение',ask:'Продолжить с того места, где вы остановились?',go:'Продолжить',later:'Не сейчас',playing:'Идёт чтение вслух',wbTitle:'Тронула ли вас эта история?',wbText:'Мне очень хотелось бы узнать, что она для вас значила.',wbBtn:'Расскажите, чем она вас тронула',wbSubject:'Ваше свидетельство тронуло меня'},
 kk:{menu:'Мәзір',close:'Мәзірді жабу',search:'Іздеу',listen:'Тыңдау',downloads:'Жүктеп алу',reading:'Оқу',ask:'Тоқтаған жерден жалғастырасыз ба?',go:'Жалғастыру',later:'Кейінірек',playing:'Дауыстап оқылуда',wbTitle:'Бұл оқиға жүрегіңізге әсер етті ме?',wbText:'Оның сізге не айтқанын білгім келеді.',wbBtn:'Әсеріңізбен бөлісіңіз',wbSubject:'Сіздің куәлігіңіз маған әсер етті'},
 yue:{menu:'選單',close:'關閉選單',search:'搜尋',listen:'收聽',downloads:'下載',reading:'閱讀',ask:'由上次睇到嘅地方繼續？',go:'繼續',later:'遲啲先',playing:'朗讀緊',wbTitle:'呢個故事有冇感動到你？',wbText:'我好想知道呢個故事點樣觸動你。',wbBtn:'話我知點樣感動到你',wbSubject:'你嘅見證感動咗我'},
+zh:{menu:'菜单',close:'关闭菜单',search:'搜索',listen:'收听',downloads:'下载',reading:'阅读',ask:'从上次读到的地方继续？',go:'继续',later:'以后再说',playing:'正在朗读',wbTitle:'这个故事触动你了吗？',wbText:'我很想知道它是怎样触动你的。',wbBtn:'告诉我它如何触动了你',wbSubject:'你的见证触动了我'},
 ml:{menu:'മെനു',close:'മെനു അടയ്ക്കുക',search:'തിരയുക',listen:'കേൾക്കുക',downloads:'ഡൗൺലോഡുകൾ',reading:'വായന',ask:'നിർത്തിയിടത്തുനിന്ന് വായന തുടരണോ?',go:'തുടരുക',later:'പിന്നീട്',playing:'ഉറക്കെ വായിക്കുന്നു',wbTitle:'ഈ കഥ നിങ്ങളുടെ ഹൃദയത്തെ സ്പർശിച്ചോ?',wbText:'അത് നിങ്ങളോട് എങ്ങനെ സംസാരിച്ചുവെന്ന് അറിയാൻ എനിക്ക് ആഗ്രഹമുണ്ട്.',wbBtn:'നിങ്ങളെ സ്പർശിച്ചത് പങ്കുവയ്ക്കുക',wbSubject:'നിങ്ങളുടെ സാക്ഷ്യം എന്നെ സ്പർശിച്ചു'},
 th:{menu:'เมนู',close:'ปิดเมนู',search:'ค้นหา',listen:'ฟัง',downloads:'ดาวน์โหลด',reading:'การอ่าน',ask:'อ่านต่อจากที่ค้างไว้ไหม',go:'อ่านต่อ',later:'ไว้ทีหลัง',playing:'กำลังอ่านออกเสียง',wbTitle:'เรื่องนี้สัมผัสใจคุณไหม',wbText:'ผมอยากรู้ว่าเรื่องนี้พูดกับใจคุณอย่างไร',wbBtn:'เล่าให้ผมฟังว่าเรื่องนี้สัมผัสใจคุณอย่างไร',wbSubject:'คำพยานของคุณสัมผัสใจผม'},
 ko:{menu:'메뉴',close:'메뉴 닫기',search:'검색',listen:'듣기',downloads:'다운로드',reading:'읽기',ask:'읽던 곳부터 계속 읽으시겠어요?',go:'계속 읽기',later:'나중에',playing:'낭독 중',wbTitle:'이 이야기가 마음에 와닿으셨나요?',wbText:'어떤 의미였는지 듣고 싶습니다.',wbBtn:'받은 감동 나누기',wbSubject:'간증을 읽고 감동받았습니다'},
