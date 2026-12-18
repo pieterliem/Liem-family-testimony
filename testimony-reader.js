@@ -4,7 +4,7 @@
 (() => {
 'use strict';
 /* Public address for the "share how this touched you" link. Empty = hidden. */
-const WRITE_BACK_EMAIL = '';
+const WRITE_BACK_EMAIL = 'damagednotes@hotmail.com';
 
 const LANGS = ['en','id','fr','es','nl','ru','kk','yue','zh','ml','th','ko','vi','ar','ur'];
 const page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
