@@ -6,11 +6,12 @@
 /* Public address for the "share how this touched you" link. Empty = hidden. */
 const WRITE_BACK_EMAIL = 'damagednotes@hotmail.com';
 
-const LANGS = ["en", "ar", "yue", "zh", "nl", "fr", "de", "hi", "id", "kk", "ko", "ml", "ru", "es", "th", "ur", "vi"];
+const LANGS = ["en", "ar", "yue", "zh", "nl", "fr", "de", "hi", "id", "ja", "kk", "ko", "ml", "ru", "es", "th", "ur", "vi"];
 const page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
 if (!LANGS.includes(page)) return;
 
 const T = {
+ja:{menu:'メニュー',close:'メニューを閉じる',search:'検索',listen:'朗読を聴く',downloads:'ダウンロード',reading:'読書',ask:'前回の続きから読みますか？',go:'続きから読む',later:'今はしない',playing:'読み上げ中',wbTitle:'',wbText:'',wbBtn:'',wbSubject:''},
 hi:{menu:'मेन्यू',close:'मेन्यू बंद करें',search:'खोजें',listen:'सुनें',downloads:'डाउनलोड',reading:'पढ़ रहे हैं',ask:'जहाँ छोड़ा था, वहीं से पढ़ना चाहेंगे?',go:'आगे पढ़ें',later:'अभी नहीं',playing:'पढ़कर सुना रहे हैं',wbTitle:'',wbText:'',wbBtn:'',wbSubject:''},
 de:{menu:'Menü',close:'Menü schließen',search:'Suchen',listen:'Anhören',downloads:'Downloads',reading:'Lesen',ask:'Möchtest du dort weiterlesen, wo du aufgehört hast?',go:'Weiterlesen',later:'Nicht jetzt',playing:'Wird vorgelesen',wbTitle:'',wbText:'',wbBtn:'',wbSubject:''},
 en:{menu:'Menu',close:'Close menu',search:'Search',listen:'Listen',downloads:'Downloads',reading:'Reading',ask:'Continue where you left off?',go:'Continue',later:'Not now',playing:'Reading aloud',wbTitle:'Did this story touch you?',wbText:'I would love to hear how it spoke to you.',wbBtn:'Share how this touched you',wbSubject:'How your testimony touched me'},
@@ -319,7 +320,7 @@ function offerResume(menuApi) {
 
 /* ---------- 4. Write back (shown only once an address is set) ---------- */
 function writeBack() {
-  if ((document.documentElement.lang==='de' || ['zh','hi'].includes(page)) || !WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
+  if ((document.documentElement.lang==='de' || ['zh','hi','ja'].includes(page)) || !WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
   const box = el('section', 'journey-writeback');
   box.append(el('h2', null, t.wbTitle), el('p', null, t.wbText));
   const a = el('a', null, '✉ ' + t.wbBtn);
