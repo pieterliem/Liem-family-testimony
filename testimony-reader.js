@@ -6,11 +6,12 @@
 /* Public address for the "share how this touched you" link. Empty = hidden. */
 const WRITE_BACK_EMAIL = 'damagednotes@hotmail.com';
 
-const LANGS = ['en','id','fr','es','nl','ru','kk','yue','zh','ml','th','ko','vi','ar','ur'];
+const LANGS = ['en','de','id','fr','es','nl','ru','kk','yue','zh','ml','th','ko','vi','ar','ur'];
 const page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
 if (!LANGS.includes(page)) return;
 
 const T = {
+de:{menu:'Menü',close:'Menü schließen',search:'Suchen',listen:'Anhören',downloads:'Downloads',reading:'Lesen',ask:'Möchtest du dort weiterlesen, wo du aufgehört hast?',go:'Weiterlesen',later:'Nicht jetzt',playing:'Wird vorgelesen',wbTitle:'',wbText:'',wbBtn:'',wbSubject:''},
 en:{menu:'Menu',close:'Close menu',search:'Search',listen:'Listen',downloads:'Downloads',reading:'Reading',ask:'Continue where you left off?',go:'Continue',later:'Not now',playing:'Reading aloud',wbTitle:'Did this story touch you?',wbText:'I would love to hear how it spoke to you.',wbBtn:'Share how this touched you',wbSubject:'How your testimony touched me'},
 id:{menu:'Menu',close:'Tutup menu',search:'Cari',listen:'Dengarkan',downloads:'Unduhan',reading:'Membaca',ask:'Lanjutkan dari bagian terakhir yang kamu baca?',go:'Lanjutkan',later:'Nanti saja',playing:'Sedang dibacakan',wbTitle:'Apakah kisah ini menyentuh hatimu?',wbText:'Aku ingin sekali mendengar bagaimana kisah ini berbicara kepadamu.',wbBtn:'Ceritakan bagaimana kisah ini menyentuhmu',wbSubject:'Kesaksianmu menyentuh hatiku'},
 fr:{menu:'Menu',close:'Fermer le menu',search:'Rechercher',listen:'Écouter',downloads:'Téléchargements',reading:'Lecture',ask:'Reprendre là où vous vous étiez arrêté ?',go:'Reprendre',later:'Plus tard',playing:'Lecture à voix haute',wbTitle:'Ce récit vous a-t-il touché ?',wbText:'J’aimerais beaucoup savoir ce qu’il vous a apporté.',wbBtn:'Dites-moi ce qui vous a touché',wbSubject:'Votre témoignage m’a touché'},
@@ -317,7 +318,7 @@ function offerResume(menuApi) {
 
 /* ---------- 4. Write back (shown only once an address is set) ---------- */
 function writeBack() {
-  if (!WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
+  if (document.documentElement.lang==='de' || !WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
   const box = el('section', 'journey-writeback');
   box.append(el('h2', null, t.wbTitle), el('p', null, t.wbText));
   const a = el('a', null, '✉ ' + t.wbBtn);
