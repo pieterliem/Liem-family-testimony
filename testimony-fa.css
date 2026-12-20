@@ -1,0 +1,14 @@
+html[lang=fa] body{font-family:Tahoma,"Noto Sans Arabic","DejaVu Sans",Arial,sans-serif;line-height:1.95;letter-spacing:normal}
+html[lang=fa] h1,html[lang=fa] h2,html[lang=fa] h3{line-height:1.5;letter-spacing:normal}
+html[lang=fa] .journey-menu{font-family:inherit}
+html[lang=fa] .journey-menu h3,html[lang=fa] .journey-print-cover{letter-spacing:normal}
+html[lang=fa] .journey-listen-button,html[lang=fa] .journey-menu button{font-family:inherit!important}
+.life-timeline,.fa-footer{margin:2rem 0;padding:1rem;border:1px solid #a9874e;border-radius:9px;background:#b69a651a}
+.life-timeline h3,.fa-footer h3{margin:0}
+.life-timeline ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;list-style:none;padding:0}
+.life-timeline a{display:grid;grid-template-columns:1fr;gap:.25rem;padding:.65rem;border:1px solid #a9874e;border-radius:6px;text-decoration:none;height:100%;box-sizing:border-box}
+.life-timeline time,.life-timeline span,.fa-footer p{font-size:.85em}
+.life-timeline img{width:100%;height:100px;object-fit:cover}
+.fa-footer ul{padding-inline-start:1.5em}
+.fa-footer li{margin-block:.8rem}
+@media(max-width:520px){.life-timeline ol{grid-template-columns:repeat(2,minmax(0,1fr))}}

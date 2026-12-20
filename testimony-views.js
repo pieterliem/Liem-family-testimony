@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const labels={en:'Page views',ar:'مشاهدات الصفحة',yue:'瀏覽次數',zh:'浏览次数',nl:'Paginaweergaven',fr:'Vues de la page',de:'Seitenaufrufe',hi:'पेज कितनी बार देखा गया',id:'Tayangan halaman',ja:'ページ閲覧数',kk:'Бет қаралымдары',ko:'페이지 조회수',ml:'പേജ് കാഴ്ചകൾ',ru:'Просмотры страницы',es:'Visitas a la página',th:'จำนวนการเปิดหน้า',ur:'صفحے کے ملاحظات',vi:'Lượt xem trang'};
+const labels={en:'Page views',ar:'مشاهدات الصفحة',yue:'瀏覽次數',zh:'浏览次数',nl:'Paginaweergaven',fr:'Vues de la page',de:'Seitenaufrufe',hi:'पेज कितनी बार देखा गया',id:'Tayangan halaman',ja:'ページ閲覧数',fa:'بازدیدهای صفحه',kk:'Бет қаралымдары',ko:'페이지 조회수',ml:'പേജ് കാഴ്ചകൾ',ru:'Просмотры страницы',es:'Visitas a la página',th:'จำนวนการเปิดหน้า',ur:'صفحے کے ملاحظات',vi:'Lượt xem trang'};
 const lang=location.pathname.split('/').pop().replace(/\.html$/,'');
 if(!Object.hasOwn(labels,lang))return;
 const origin='https://liem-testimony-views.furryparrot5.chatgpt.site';
