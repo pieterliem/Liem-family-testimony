@@ -318,7 +318,7 @@ function offerResume(menuApi) {
 
 /* ---------- 4. Write back (shown only once an address is set) ---------- */
 function writeBack() {
-  if (document.documentElement.lang==='de' || !WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
+  if ((document.documentElement.lang==='de' || page==='zh') || !WRITE_BACK_EMAIL || document.querySelector('.journey-writeback')) return;
   const box = el('section', 'journey-writeback');
   box.append(el('h2', null, t.wbTitle), el('p', null, t.wbText));
   const a = el('a', null, '✉ ' + t.wbBtn);
