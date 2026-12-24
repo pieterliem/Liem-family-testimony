@@ -55,7 +55,7 @@ Looking back, our story is full of moments where we acted while our feelings sai
 - **The tickets to Europe.** Without enough sales arranged to pay for four plane tickets, April encouraged me to book anyway. The day before we left, a deal came in that covered all four ([chapter 10](https://pieterliem.github.io/Liem-family-testimony/en.html#ch10)).
 - **Forgiveness.** I forgave the people who had robbed us before I felt it, and the bitterness lifted as I spoke ([chapter 10](https://pieterliem.github.io/Liem-family-testimony/en.html#ch10)).
 - **The conference and the show.** We missed a third of a coin show to attend a conference, and that show still broke our sales record ([chapter 14](https://pieterliem.github.io/Liem-family-testimony/en.html#ch14)).
-- **Jason’s knee.** At the same conference, our friend Jason stood up for prayer although he was sceptical. His knee was healed immediately. He didn’t need to manufacture certainty first. Standing up was the faith.
+- **JT’s knee.** At the same conference, our friend JT stood up for prayer although he was sceptical. His knee was healed immediately. He didn’t need to manufacture certainty first. Standing up was the faith.
 - **The deaf ear.** I had never prayed for a deaf person and wasn’t sure what to do. I stepped forward anyway, and the next day the man could hear ([chapter 15](https://pieterliem.github.io/Liem-family-testimony/en.html#ch15)).
 
 ### Living it
@@ -150,7 +150,7 @@ I know this temptation from the inside. When I was young, my grandmother had a s
 
 I also believed that God sometimes sent suffering to teach us lessons ([chapter 14](https://pieterliem.github.io/Liem-family-testimony/en.html#ch14)). That belief didn’t come from Jesus. It came from trying to explain painful things that had happened.
 
-Then I started seeing what Scripture had said all along. A Norwegian woman who arrived on crutches left carrying them. Our friend Jason’s injured knee was healed in a moment. I laid my hand on a deaf man’s ear, and the next day he could hear ([chapter 15](https://pieterliem.github.io/Liem-family-testimony/en.html#ch15)). I had read about Jesus calming the storm, but I had never imagined seeing rain stop when someone prayed ([chapter 16](https://pieterliem.github.io/Liem-family-testimony/en.html#ch16)). The Bible hadn’t changed. My experience had finally caught up with it.
+Then I started seeing what Scripture had said all along. A Norwegian woman who arrived on crutches left carrying them. Our friend JT’s injured knee was healed in a moment. I laid my hand on a deaf man’s ear, and the next day he could hear ([chapter 15](https://pieterliem.github.io/Liem-family-testimony/en.html#ch15)). I had read about Jesus calming the storm, but I had never imagined seeing rain stop when someone prayed ([chapter 16](https://pieterliem.github.io/Liem-family-testimony/en.html#ch16)). The Bible hadn’t changed. My experience had finally caught up with it.
 
 > “Jesus Christ is the same yesterday, today, and forever.” (Hebrews 13:8)
 
