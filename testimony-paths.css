@@ -1,0 +1,13 @@
+/* Comfortable line length and chapter-to-chapter buttons (English draft first). */
+@media screen{
+html{scroll-behavior:auto!important}
+section:has(>h2[id^="ch"]){max-width:660px;margin-inline:auto}
+.journey-next{display:none!important}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 0;padding:0;border:0;font:15px/1.4 system-ui,sans-serif}
+.chapter-nav a{display:flex;flex-direction:column;justify-content:center;min-height:56px;box-sizing:border-box;padding:10px 14px;border:1px solid #a9874e;border-radius:8px;text-decoration:none}
+.chapter-nav small{opacity:.8}
+.chapter-nav .next{background:#26362f;color:#fff4de!important;text-align:end;grid-column:2}
+.chapter-nav .prev{grid-column:1;grid-row:1}
+.chapter-nav .all{grid-column:1/-1;min-height:44px;border:0;text-align:center;text-decoration:underline}
+}
+@media print{.chapter-nav{display:none!important}}
