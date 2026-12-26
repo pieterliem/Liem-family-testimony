@@ -2,6 +2,7 @@
 
 Needs: python3 with weasyprint and beautifulsoup4+lxml, ImageMagick (convert),
 and the Noto fonts (fonts-noto-core, fonts-noto-extra, fonts-noto-cjk).
+Cover replacement also needs PyMuPDF and reportlab.
 Usage (from the repository root):  python3 tools/build-pdfs.py [lang ...]
 The pictures are only resized into a temporary folder; img/ is never changed.
 """
@@ -107,5 +108,7 @@ if __name__=='__main__':
         if not os.path.isfile(f): continue  # img/share/ holds the link-preview pictures
         base=os.path.splitext(os.path.basename(f))[0]
         subprocess.run(['convert',f,'-resize','860x860>','-strip','-sampling-factor','4:2:0','-quality','70',os.path.join(IMG,base+'.jpg')],check=True)
-    for l in sys.argv[1:] or LANGS:
+    chosen = sys.argv[1:] or LANGS
+    for l in chosen:
         build(l); print(l,'done',flush=True)
+    subprocess.run([sys.executable, os.path.join(SITE, 'tools', 'update-book-covers.py'), *chosen], check=True)
