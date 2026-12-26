@@ -1,7 +1,8 @@
-/* Comfortable line length and chapter-to-chapter buttons (English draft first). */
+/* Comfortable line length and chapter-to-chapter buttons, every language. */
 @media screen{
 html{scroll-behavior:auto!important}
 section:has(>h2[id^="ch"]){max-width:660px;margin-inline:auto}
+.chapter-flow{max-width:660px!important;margin-inline:auto!important;box-sizing:border-box}
 .journey-next{display:none!important}
 .chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 0;padding:0;border:0;font:15px/1.4 system-ui,sans-serif}
 .chapter-nav a{display:flex;flex-direction:column;justify-content:center;min-height:56px;box-sizing:border-box;padding:10px 14px;border:1px solid #a9874e;border-radius:8px;text-decoration:none}
