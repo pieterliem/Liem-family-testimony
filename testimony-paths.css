@@ -12,3 +12,5 @@ section:has(>h2[id^="ch"]){max-width:660px;margin-inline:auto}
 .chapter-nav .all{grid-column:1/-1;min-height:44px;border:0;text-align:center;text-decoration:underline}
 }
 @media print{.chapter-nav{display:none!important}}
+.essay-list{max-width:660px;box-sizing:border-box;margin:40px auto;padding:20px 24px;background:#f4ebd8;border:1px solid #d8cdbb;border-radius:8px;color:#29251f}.essay-list h2{margin:0 0 6px!important;padding:0!important;background:none!important;color:#26362f!important}.essay-list ul{list-style:none;margin:12px 0 0;padding:0}.essay-list li{border-top:1px solid #d8cdbb}.essay-list li a{display:block;padding:12px 0;color:#79562b!important}
+@media print{.essay-list{display:none}}
